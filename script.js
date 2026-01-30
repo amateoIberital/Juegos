@@ -41,6 +41,9 @@ function parseCSV(csv) {
     const lines = csv.trim().split('\n');
     const headers = lines[0].split(',').map(h => h.trim());
 
+    console.log('Headers encontrados:', headers);
+    console.log('Total de filas:', lines.length - 1);
+
     gamesData = lines.slice(1).map(line => {
         const values = parseCSVLine(line);
         const obj = {};
@@ -50,6 +53,7 @@ function parseCSV(csv) {
         return obj;
     });
 
+    console.log('Primer registro:', gamesData[0]);
     filteredData = [...gamesData];
 }
 
