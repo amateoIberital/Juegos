@@ -41,9 +41,6 @@ function parseCSV(csv) {
     const lines = csv.trim().split('\n');
     const headers = lines[0].split(',').map(h => h.trim());
 
-    console.log('Headers encontrados:', headers);
-    console.log('Total de filas:', lines.length - 1);
-
     gamesData = lines.slice(1).map(line => {
         const values = parseCSVLine(line);
         const obj = {};
@@ -53,7 +50,6 @@ function parseCSV(csv) {
         return obj;
     });
 
-    console.log('Primer registro:', gamesData[0]);
     filteredData = [...gamesData];
 }
 
@@ -94,19 +90,30 @@ function renderTable(data) {
     gamesBody.innerHTML = '';
 
     if (data.length === 0) {
-        gamesBody.innerHTML = '<tr><td colspan="6" style="text-align: center; color: #999;">No hay juegos que coincidan con tu búsqueda</td></tr>';
+        gamesBody.innerHTML = '<tr><td colspan="8" style="text-align: center; color: #999;">No hay juegos que coincidan con tu búsqueda</td></tr>';
         return;
     }
 
     data.forEach(game => {
+        const jugadoresMin = game['Jugadores_Min'] || '';
+        const jugadoresMax = game['Jugadores_Max'] || '';
+        const jugadores = jugadoresMin && jugadoresMax ? `${jugadoresMin}-${jugadoresMax}` : (jugadoresMin || jugadoresMax || '-');
+        const duracionMin = game['Duración_Min'] || '';
+        const duracion = duracionMin ? `${duracionMin} min` : '-';
+        const rating = game['Rating_Personal'] || '-';
+        const vecesJugado = game['Veces_Jugado'] || '-';
+        const complejidad = game['Complejidad'] || '-';
+
         const row = document.createElement('tr');
         row.innerHTML = `
-            <td><strong>${game['Juego'] || ''}</strong></td>
-            <td>${game['Jugadores'] || '-'}</td>
-            <td>${game['Duración'] || '-'}</td>
-            <td>${game['Edad'] || '-'}</td>
-            <td>${game['Categoría'] || '-'}</td>
-            <td>${game['Notas'] || '-'}</td>
+            <td><strong>${game['Nombre'] || ''}</strong></td>
+            <td>${jugadores}</td>
+            <td>${duracion}</td>
+            <td>${game['Año_Publicación'] || '-'}</td>
+            <td>${game['Tipo'] || '-'}</td>
+            <td>${rating}</td>
+            <td>${vecesJugado}</td>
+            <td>${complejidad}</td>
         `;
         gamesBody.appendChild(row);
     });
