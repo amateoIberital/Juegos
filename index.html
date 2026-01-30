@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Ludoteca - Juegos de Mesa</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>🎲 Mi Ludoteca</h1>
+        <p>Base de datos de mis juegos de mesa</p>
+    </header>
+
+    <main>
+        <div class="controls">
+            <input type="text" id="searchInput" placeholder="Buscar juego..." />
+            <button id="refreshBtn">🔄 Actualizar</button>
+        </div>
+
+        <div id="loading" class="loading">Cargando datos...</div>
+        <div id="error" class="error"></div>
+
+        <table id="gamesTable">
+            <thead>
+                <tr>
+                    <th>Juego</th>
+                    <th>Jugadores</th>
+                    <th>Duración</th>
+                    <th>Edad</th>
+                    <th>Categoría</th>
+                    <th>Notas</th>
+                </tr>
+            </thead>
+            <tbody id="gamesBody">
+            </tbody>
+        </table>
+    </main>
+
+    <footer>
+        <p>Datos sincronizados desde Google Sheets</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
